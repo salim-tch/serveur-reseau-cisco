@@ -1,0 +1,30 @@
+# Tests fonctionnels du projet Cisco Packet Tracer
+
+1. Vérification des interfaces
+Commande : show ip interface brief
+→ Résultat : FastEthernet0/0 et Serial0/3/0 sont UP avec les bonnes IP
+
+2. Test DHCP
+Sur PC client : ipconfig
+→ Résultat : IP dynamique reçue (ex : 192.168.10.11), passerelle 192.168.10.1, DNS 192.168.10.5
+
+3. Test DNS
+Commande : ping www.test.local
+→ Résultat : Résolution vers 192.168.10.5, ping réussi
+
+4. Test NAT
+Commande : ping 8.8.8.8
+→ Résultat : Échec attendu (Packet Tracer ne simule pas Internet)
+
+Commande : show ip nat translations
+→ Résultat : Table NAT active après ping vers IP externe
+
+5. Test DHCP sur le routeur
+Commande : show ip dhcp binding
+→ Résultat : Liste des IP attribuées aux clients
+
+6. Test connectivité serveur
+Commande : ping 192.168.10.5
+→ Résultat : Réponse rapide, serveur accessible
+
+# 📌 Note : tous les tests ont été réalisés avec succès dans Packet Tracer. Les captures sont disponibles dans le dossier /captures.

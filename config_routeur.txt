@@ -1,0 +1,39 @@
+enable
+configure terminal
+
+!  Configuration des interfaces
+interface FastEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+
+interface Serial0/3/0
+ ip address 200.1.1.1 255.255.255.252
+ no shutdown
+exit
+
+!  DHCP : exclure les adresses réservées
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+
+!  Pool DHCP
+ip dhcp pool LAN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.10.5
+exit
+
+!  NAT : définition des IP internes
+access-list 1 permit 192.168.10.0 0.0.0.255
+
+interface FastEthernet0/0
+ ip nat inside
+exit
+
+interface Serial0/3/0
+ ip nat outside
+exit
+
+ip nat inside source list 1 interface Serial0/3/0 overload
+
+! Route par défaut vers l’extérieur
+ip route 0.0.0.0 0.0.0.0 Serial0/3/0
